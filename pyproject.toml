@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nas-fan-controller"
+version = "0.1.0"
+description = "Silent 100% analog thermal controller for 12V NAS fans with ngspice simulation, BDD, TDD and mutation testing"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    { name = "Reimon" }
+]
+dependencies = [
+    "numpy>=1.26.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-bdd>=7.1.0",
+    "mutmut>=2.4.4",
+]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v"
+
+[tool.mutmut]
+source_paths = ["circuit_sim/model.py", "circuit_sim/netlist_generator.py"]
+runner = "pytest -q"

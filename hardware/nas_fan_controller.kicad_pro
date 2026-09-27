@@ -1,0 +1,28 @@
+{
+  "board": {
+    "design_settings": {
+      "rules": {
+        "max_error": 0.005,
+        "min_clearance": 0.2,
+        "min_track_width": 0.25
+      }
+    }
+  },
+  "meta": {
+    "filename": "nas_fan_controller.kicad_pro",
+    "version": 1
+  },
+  "schematic": {
+    "annotate_start_num": 1,
+    "drawing": {
+      "default_line_thickness": 0.1524,
+      "default_text_size": 1.27
+    }
+  },
+  "sheets": [
+    [
+      "d78f4b00-34a1-40f8-9a3b-825595ce3f20",
+      ""
+    ]
+  ]
+}

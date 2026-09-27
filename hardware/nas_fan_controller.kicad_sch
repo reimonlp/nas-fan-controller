@@ -1,0 +1,21 @@
+(kicad_sch (version 20230121) (generator eeschema)
+
+  (uuid 8f4b1234-5678-4321-8765-abcdef123456)
+
+  (paper "A4")
+
+  (title_block
+    (title "NAS Fan Controller - 100% Analog 25kHz Ultrasonic PWM")
+    (date "2026-09-27")
+    (rev "v1.0")
+    (company "archnas / Work")
+    (comment 1 "100% THT 50x50mm, NE555, IRLZ44N, Molex 4-pin, 2x KK 254 fans, Kickstart, Failsafe & Latch")
+  )
+
+  (lib_symbols
+  )
+
+  (sheet_instances
+    (path "/" (page "1"))
+  )
+)
