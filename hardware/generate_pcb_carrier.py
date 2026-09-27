@@ -274,6 +274,36 @@ def build_board(output_path):
     filler = pcbnew.ZONE_FILLER(board)
     filler.Fill(board.Zones())
 
+    # --- 10. Attach 3D Models (Portable ${KIPRJMOD} references) ---
+    model_paths = {
+        'SOCKET_1X15': '${KIPRJMOD}/3dmodels/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x15_P2.54mm_Vertical.step',
+        'SOCKET_2X05': '${KIPRJMOD}/3dmodels/Connector_PinSocket_2.54mm.3dshapes/PinSocket_2x05_P2.54mm_Vertical.step',
+        'HEADER_1X03': '${KIPRJMOD}/3dmodels/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x03_P2.54mm_Vertical.step',
+        'TERM_2P_508': '${KIPRJMOD}/3dmodels/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal.step',
+        'TO220_VERT':  '${KIPRJMOD}/3dmodels/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step',
+        'DO41_HORIZ':  '${KIPRJMOD}/3dmodels/Diode_THT.3dshapes/D_DO-41_SOD81_P7.62mm_Horizontal.step',
+        'R_AXIAL':     '${KIPRJMOD}/3dmodels/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal.step',
+    }
+
+    for ref, (alias, _, _, _) in PLACEMENTS.items():
+        fp = loaded_fps[ref]
+        fp.Models().clear()
+        m = pcbnew.FP_3DMODEL()
+        m.m_Filename = model_paths[alias]
+        if ref == 'J_USB':
+            # 2x5 socket mounted on bottom (facing motherboard USB header)
+            m.m_Rotation = pcbnew.VECTOR3D(180.0, 0.0, 0.0)
+            m.m_Offset = pcbnew.VECTOR3D(0.0, -10.16, -1.6)
+        fp.Models().append(m)
+
+    # Attach Arduino Nano 3D model to U1_L (hovering exploded view by default)
+    u1_l = loaded_fps['U1_L']
+    m_nano = pcbnew.FP_3DMODEL()
+    m_nano.m_Filename = '${KIPRJMOD}/3dmodels/Module.3dshapes/arduino_nano.x3d'
+    m_nano.m_Rotation = pcbnew.VECTOR3D(0.0, 0.0, 180.0)
+    m_nano.m_Offset = pcbnew.VECTOR3D(15.24, -35.56, 22.0)
+    u1_l.Models().append(m_nano)
+
     pcbnew.SaveBoard(output_path, board)
     print(f"[SUCCESS] Board built and saved to: {output_path}")
 
